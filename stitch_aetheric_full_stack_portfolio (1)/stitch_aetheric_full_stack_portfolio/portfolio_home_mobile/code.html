@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STYX_DEV | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#343a41",
+                    "on-secondary-fixed-variant": "#474648",
+                    "on-tertiary-container": "#fbfbfb",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#dee3ec",
+                    "secondary-fixed-dim": "#c9c6c7",
+                    "surface-variant": "#30353d",
+                    "on-primary-container": "#fdfaff",
+                    "secondary-container": "#474648",
+                    "on-primary": "#121f8b",
+                    "surface-container-high": "#252a32",
+                    "primary-fixed": "#dfe0ff",
+                    "inverse-on-surface": "#2c3138",
+                    "on-background": "#dee3ec",
+                    "on-secondary-fixed": "#1c1b1d",
+                    "surface-container": "#1b2027",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container-highest": "#30353d",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "tertiary": "#c6c6c7",
+                    "on-secondary": "#313032",
+                    "on-secondary-container": "#b7b4b6",
+                    "on-surface-variant": "#c6c5d5",
+                    "tertiary-container": "#727474",
+                    "primary-container": "#5e6ad2",
+                    "surface-container-low": "#171c23",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#2e3aa2",
+                    "on-primary-fixed": "#000965",
+                    "secondary": "#c9c6c7",
+                    "surface": "#0e141a",
+                    "surface-tint": "#bdc2ff",
+                    "outline-variant": "#454652",
+                    "background": "#0e141a",
+                    "inverse-primary": "#4854bb",
+                    "error-container": "#93000a",
+                    "surface-container-lowest": "#090f15",
+                    "primary": "#bdc2ff",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#e5e1e3",
+                    "error": "#ffb4ab",
+                    "on-surface": "#dee3ec",
+                    "outline": "#908f9e",
+                    "surface-dim": "#0e141a",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-tertiary": "#2f3131"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-page": "20px",
+                    "bento-gap": "16px",
+                    "space-md": "16px",
+                    "container-max": "1200px",
+                    "space-xs": "4px",
+                    "space-lg": "32px",
+                    "space-sm": "8px",
+                    "space-xl": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "code": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "display": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "code": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050506;
+            color: #dee3ec;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-bright {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #bdc2ff 0%, #5E6AD2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .lift-effect {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .lift-effect:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+        .glow-pulse {
+            animation: pulse-glow 4s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(1.2); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- Fixed Background Animation -->
+<div class="fixed inset-0 z-[-1] pointer-events-none">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 m = u_mouse / u_resolution;
+    
+    // Base dark background
+    vec3 color = vec3(0.02, 0.02, 0.024); // #050506 approx
+    
+    // Animated Blobs
+    for(float i = 1.0; i < 4.0; i++) {
+        vec2 center = vec2(
+            0.5 + 0.3 * sin(u_time * 0.2 * i + i),
+            0.5 + 0.3 * cos(u_time * 0.15 * i - i)
+        );
+        float dist = distance(uv, center);
+        float intensity = 0.15 / (dist + 0.4);
+        intensity = pow(intensity, 4.0);
+        
+        // Indigo accent color
+        vec3 blobColor = vec3(0.368, 0.415, 0.824); // #5E6AD2
+        color += blobColor * intensity * (0.5 + 0.5 * sin(u_time * 0.5 + i));
+    }
+    
+    // Subtle Mouse Spotlight
+    float mouseDist = distance(uv, m);
+    color += vec3(0.368, 0.415, 0.824) * (0.05 / (mouseDist + 0.2));
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<div class="absolute inset-0 bg-gradient-to-b from-[#050506] via-transparent to-[#050506]"></div>
+<!-- Ambient Indigo Glow -->
+<div class="absolute top-1/4 -right-1/4 w-[100vw] h-[100vw] rounded-full bg-primary-container/10 blur-[120px] glow-pulse"></div>
+<div class="absolute bottom-1/4 -left-1/4 w-[100vw] h-[100vw] rounded-full bg-primary-container/10 blur-[120px] glow-pulse" style="animation-delay: -2s;"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_30px_rgba(94,106,210,0.05)]">
+<div class="flex justify-between items-center h-20 px-margin-page max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-display text-headline-md font-bold tracking-tighter text-on-surface dark:text-on-surface">STYX_DEV</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md hover:backdrop-blur-2xl transition-all duration-300 active:scale-95">
+                Contact Me
+            </button>
+</div>
+</header>
+<main class="relative pt-20">
+<!-- Hero Section -->
+<section class="min-h-[707px] flex flex-col justify-center items-center text-center px-margin-page py-space-xl">
+<div class="inline-block px-3 py-1 mb-6 rounded-full glass border-primary/20 text-primary font-label-md text-label-md">
+                Available for New Projects
+            </div>
+<h1 class="font-display text-display text-gradient mb-4">
+                Full-Stack Developer &amp; ML Engineer
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8">
+                Crafting high-precision digital experiences where technical excellence meets sophisticated design.
+            </p>
+<div class="flex gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_0_20px_rgba(94,106,210,0.3)] lift-effect">
+                    View Projects
+                </button>
+</div>
+</section>
+<!-- Tech Stack Bento (Mobile Stacked) -->
+<section class="px-margin-page py-space-xl">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-gutter text-on-surface">Architecture</h2>
+<div class="flex flex-col gap-bento-gap">
+<!-- Large ML Card -->
+<div class="glass p-space-lg rounded-xl lift-effect">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center mb-4 border border-primary-container/30">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="psychology">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Machine Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Advanced neural architectures, LLM fine-tuning, and predictive modeling with Python &amp; PyTorch.</p>
+</div>
+<div class="grid grid-cols-1 gap-bento-gap">
+<div class="glass p-space-lg rounded-xl lift-effect">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="layers">layers</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Frontend</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">React, Next.js, and sophisticated UI design systems.</p>
+</div>
+<div class="glass p-space-lg rounded-xl lift-effect">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="database">database</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">Backend</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Scalable microservices, Node.js, and high-performance APIs.</p>
+</div>
+<div class="glass p-space-lg rounded-xl lift-effect">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="terminal">terminal</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1">DevOps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">CI/CD pipelines, Docker, and AWS cloud orchestration.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects Horizontal Scroll -->
+<section class="py-space-xl overflow-hidden">
+<div class="px-margin-page mb-space-md flex justify-between items-end">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Selected Works</h2>
+<span class="font-label-md text-label-md text-primary">Swipe →</span>
+</div>
+<div class="flex overflow-x-auto gap-gutter px-margin-page no-scrollbar snap-x snap-mandatory">
+<!-- Project 1 -->
+<div class="flex-none w-[85vw] snap-center glass rounded-xl overflow-hidden lift-effect">
+<div class="aspect-video bg-surface-container-highest relative">
+<img alt="Digital Art Project" class="w-full h-full object-cover opacity-60" data-alt="A sleek, futuristic dashboard interface displayed on a tablet screen, featuring minimalist charts and glowing indigo data visualizations. The lighting is low and atmospheric, emphasizing deep black backgrounds and glassmorphism UI elements. The mood is highly technical and precise, following a sophisticated developer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZsI3YaAYQ-WWKxC9BjSeHI_LzR6MAaHvAk_w-VuabIlOZnKyd-WFNXm4jyMZHwIjx7TsAC9Oq-vYliTk-KQ-TQAZjh91rtqPScNpZKUZ-nddh-RWaN0f3_s7ITTiYYiucInacpoGRceXEm4o9IQzh5WXWsW0h58FEgj43QNY7tQrakTp0TzmMP3zpPFaDrICAsjt4jfyJ2loVaRC5lfBSV4ekU--khauP6N1_8yaR2_5KyCvb-WgD9lF_Z_nRj2T0uvVcfaQnm-c"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-label-md text-primary">AI / ML</span>
+</div>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-md text-headline-md mb-2">NeuralSynth</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4 line-clamp-2">Real-time generative audio synthesis powered by custom transformer models.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md">
+                            View Details <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="flex-none w-[85vw] snap-center glass rounded-xl overflow-hidden lift-effect">
+<div class="aspect-video bg-surface-container-highest relative">
+<img alt="Dev Experience Tools" class="w-full h-full object-cover opacity-60" data-alt="Abstract 3D architectural render of floating glass modules in a dark indigo void. Sharp edges catch narrow beams of light, creating high-contrast highlights. The aesthetic is clean, technical, and minimal, evoking a sense of structure and digital craftsmanship. Deep blacks and vibrant indigo tones dominate the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ4XNsISWTnaJevoEdifVs_H1nnNevZ-LvDHQODzQeZXi7drMxFsCjRtN1_CM_ktCVoTAdkrgKWUwfXh979PXuwKss847UbzXex_wLjyWqsSVzh4OxZM4VxOHN52Df1jvk5U5yXzfhgceHQXzh9PUhyIGop5BmVB5N8CsxxD5bHl9WKj0rXQSNEozu7LU4g9HYONHmZgl4s6JjrQb63z6mpivq0uLCC-p_O6hw9Qcenq7HFPehY3y6EolnAtcCq1r92zdH0s3DM50"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-label-md text-primary">DEV TOOLS</span>
+</div>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-md text-headline-md mb-2">OmniStack</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4 line-clamp-2">A unified developer workspace for orchestrating multi-cloud deployments.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md">
+                            View Details <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="flex-none w-[85vw] snap-center glass rounded-xl overflow-hidden lift-effect">
+<div class="aspect-video bg-surface-container-highest relative">
+<img alt="Security Audit Platform" class="w-full h-full object-cover opacity-60" data-alt="Close-up macro photography of complex fiber optic cables glowing with soft violet and indigo light against a dark background. The scene conveys high-speed data transfer and sophisticated networking. The lighting is moody and focused, highlighting intricate textures and the depth of the digital space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqgcpHJd7fCKmd2Nrlf7_KOh5KhM-P-vwIqW57xMY5zQ3xN966-6v63BetCjJpt23G4d5SJnzcQJPtCNmifJq6vnZyQgtRJ6X_vrnKKUYh1o6Bk1o_L4n0g8tIo2VJ3BI7aPKXP_KE1q36vzv5qlPAMKdy-Kg8cTh9iEwP95aAYDkYMUaUlJxH-DDRGKfZQoRQlL2ViJbqiWY61J8pDz2yROn7gjuowra6wbOtwE7taa6nwVlZZf4PVOJLA8lQ9zrumnSbYYgOWNk"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md px-2 py-1 rounded text-[10px] font-label-md text-primary">WEB3</span>
+</div>
+</div>
+<div class="p-space-md">
+<h4 class="font-headline-md text-headline-md mb-2">Ethos Ledger</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-4 line-clamp-2">Decentralized asset management with hardware-level security integration.</p>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md">
+                            View Details <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section with Geometric Abstract -->
+<section class="px-margin-page py-space-xl bg-surface-container-low/30 relative">
+<div class="flex flex-col gap-gutter">
+<div class="relative h-48 w-full glass rounded-xl overflow-hidden mb-gutter">
+<!-- Geometric wireframe mockup inside -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40">
+<div class="w-32 h-32 border-2 border-primary/40 rotate-45 animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute w-40 h-40 border border-primary-container/20 rounded-full animate-pulse"></div>
+<div class="absolute w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4 text-on-surface">Modern Craftsmanship</h2>
+<p class="font-body-md text-body-lg text-on-surface-variant mb-6">
+                        I specialize in building bridges between complex algorithmic logic and elegant user interfaces. Every line of code is written with scalability and performance as a priority.
+                    </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-label-md text-label-md border border-outline-variant/30 text-secondary">Typescript</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-label-md text-label-md border border-outline-variant/30 text-secondary">PyTorch</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-label-md text-label-md border border-outline-variant/30 text-secondary">Rust</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full font-label-md text-label-md border border-outline-variant/30 text-secondary">Kubernetes</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="px-margin-page py-space-xl text-center">
+<h2 class="font-display text-headline-lg-mobile mb-6">Let's Build Something Together</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10">Available for contract roles and collaborative engineering projects.</p>
+<div class="flex justify-center gap-6 mb-12">
+<a class="w-14 h-14 rounded-full glass flex items-center justify-center lift-effect" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="alternate_email">alternate_email</span>
+</a>
+<a class="w-14 h-14 rounded-full glass flex items-center justify-center lift-effect" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="code">code</span>
+</a>
+<a class="w-14 h-14 rounded-full glass flex items-center justify-center lift-effect" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="share">share</span>
+</a>
+</div>
+<button class="w-full glass-bright py-6 rounded-2xl font-headline-md text-headline-md text-primary lift-effect border-primary/20">
+                Start a Conversation
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 w-full py-space-xl px-margin-page">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max mx-auto">
+<div class="mb-gutter md:mb-0">
+<span class="font-display text-headline-md text-on-surface font-bold tracking-tighter">STYX_DEV</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 opacity-60">© 2024 Styx Dev. Built with precision.</p>
+</div>
+<div class="grid grid-cols-2 gap-4 col-span-2">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface mb-4 uppercase tracking-widest opacity-40">Navigate</h5>
+<ul class="flex flex-col gap-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Projects</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Planning</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface mb-4 uppercase tracking-widest opacity-40">Social</h5>
+<ul class="flex flex-col gap-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Source</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Subtle card interactions
+            const cards = document.querySelectorAll('.glass');
+            cards.forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.borderColor = 'rgba(94, 106, 210, 0.4)';
+                    card.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+                });
+                card.addEventListener('touchend', () => {
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    card.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+                });
+            });
+
+            // Intersection Observer for scroll reveal
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('section > *');
+            revealElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body></html>
